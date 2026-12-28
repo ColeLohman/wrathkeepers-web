@@ -1,0 +1,8 @@
+{
+  "name": "three",
+  "version": "0.180.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": ["./src/nodes/**/*"]
+}

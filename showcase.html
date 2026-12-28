@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrathkeepers · The Sundered Realms | Cole Lohman</title>
+<style>
+:root{color-scheme:dark;--night:#0a1216;--paper:#f8eedc;--muted:#b4c4c4;--gold:#f7c47c;--rule:#34444a;--sea:#87dbcb}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 68% 15%,#193137,transparent 50%),var(--night);font:18px/1.55 'Trebuchet MS',sans-serif}
+main{width:min(1240px,90%);margin:auto}nav,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav,footer{padding:24px 0}a{color:var(--gold);text-underline-offset:5px}a:hover,button:hover{color:white}a:focus-visible,button:focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+small,nav,footer,.eyebrow{font: bold 12px/1.6 'Trebuchet MS',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+nav a,footer a{text-decoration:none}nav span{color:var(--paper)}nav span:before{content:'◆';color:var(--gold);margin-right:12px}
+section,header{border-top:1px solid var(--rule);padding:clamp(38px,5vw,76px) 0}
+header,.split{display:grid;grid-template-columns:4fr 6fr;gap:5%;align-items:center}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.07;margin:14px 0;letter-spacing:-.04em}
+h1{font-size:clamp(44px,5.25vw,74px)}h1 em{display:block;font-size:.49em;font-weight:normal;color:var(--gold);letter-spacing:0;margin-top:8px}
+h2{font-size:clamp(34px,3.5vw,52px)}h3{font-size:26px}p{color:var(--muted);max-width:64ch}
+figure{margin:0;min-width:0}img{display:block;width:100%;height:auto;outline:1px solid #b39162;outline-offset:4px}
+figcaption{font-size:14px;color:var(--muted);padding-top:14px}
+.cta{display:inline-block;padding:12px 20px;text-decoration:none;background:var(--gold);color:#101820;font-weight:bold}.cta:hover{background:#ffe4b5;color:#101820}
+.actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:26px;font-size:16px}
+button{background:none;font:inherit;color:var(--muted);cursor:pointer;border:none;border-bottom:2px solid transparent;padding:8px 0}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.tabs{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0;font-size:16px}#gallery{margin:auto;max-width:980px}
+#report{padding:32px;background:#101d22;border:1px solid var(--rule)}
+#report p{margin-bottom:0}.score{font:38px Georgia;color:var(--sea)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:center;padding:12px 2px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}.win{color:var(--sea)}.lost{color:#f5a796}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:32px}.parts p{font-size:16px}
+@media(max-width:900px){header,.split,.parts{grid-template-columns:1fr;gap:32px}#report{padding:16px 10px}nav{font-size:10px}h1{font-size:clamp(37px,10vw,67px)}.tabs{gap:12px;font-size:14px}table{font-size:12px}.parts{gap:14px}.score{font-size:30px}nav .flex{gap:10px}}
+</style></head>
+<body><main>
+<nav><span>Cole Lohman</span><div class="flex"><a href="#balance">Balance study</a><a href="#gallery">Gallery</a><a href="#code">Code</a></div></nav>
+<header><div><small>Public beta 12.0 · WebGL 2</small><h1>Wrathkeepers<em>The Sundered Realms</em></h1>
+<p>Four heroes. Seven realms. Fight through 21 floors solo, or plug in a controller for a second player on the same screen.</p>
+<div class="actions"><a class="cta" href="index.html">Play this build →</a><a href="https://californiaapples.itch.io/wrathkeepers-the-sundered-realms">Play on itch.io</a></div>
+<figcaption>Desktop browser · Choose Arcade for a shorter run.</figcaption></div>
+<figure><a href="screenshots/arcanist-v12.png"><img src="screenshots/arcanist-v12.png" alt="The Arcanist fighting skeletons in the first torchlit dungeon"></a><figcaption>In game · The Arcanist in the opening dungeon. Select the image for full resolution.</figcaption></figure></header>
+<section class="split" id="balance"><div><small>01 / A design decision</small><h2>Was the dungeon too hard, or was it the wizard?</h2>
+<p>On Hard, three heroes cleared all six test runs. The Arcanist cleared two. I wanted to keep the dungeon tough without making one character a poor choice.</p>
+<p>In v12 the Arcanist can chain hits across a crowd and absorb one hit with a ward. Casting shortens the wait for the next ward. Compare the same six starting seeds after the changes.</p>
+</div><div id="report"><small>Hard · No hunts · Simulated runs</small>
+<div class="tabs" id="heroes"></div>
+<div aria-live="polite"><div class="score" id="score"></div><table aria-label="Outcomes by seed"><thead><tr><th>Seed</th><th>19</th><th>71</th><th>103</th><th>280</th><th>826</th><th>4242</th></tr></thead><tbody id="runs"></tbody></table><p id="story"></p></div>
+<p style="font-size:14px">Recorded simulations, not player win rates. Multiple mechanics changed. Check the raw results: <a href="tests/campaign-times-v11.csv">v11</a> · <a href="tests/campaign-times-v12.csv">v12</a>.</p></div></section>
+<section id="gallery"><small>02 / Field guide</small><h2>Inside the game</h2>
+<div class="tabs" id="views"></div><figure><a id="full" href="screenshots/mage-v12.png"><img id="shot" src="screenshots/mage-v12.png" alt="Hero selection"></a><figcaption id="caption" aria-live="polite"></figcaption></figure></section>
+<section id="code"><small>03 / Under the hood</small><h2>From a floor plan to a playable run</h2><div class="parts">
+<div><h3>Build the route</h3><p>The layout test walks the dungeon with barrels intact. It checks every vault placement and whether players can still reach the exit.</p><a href="tests/routes.cjs">Route test</a> · <a href="campaign.js">Campaign</a></div>
+<div><h3>Draw the fight</h3><p>The renderer assembles the dungeon in Three.js. Separate modules build the articulated heroes, scenery and combat effects.</p><a href="renderer3d.js">Renderer</a> · <a href="heroes3d.js">Hero geometry</a></div>
+<div><h3>Keep the run</h3><p>A browser test starts the game inside an embedded frame, moves the hero, uses a potion and reloads. It compares player state before and after.</p><a href="tests/iframe.cjs">Browser check</a> · <a href="game.js">Game state</a></div>
+</div></section>
+<footer><a href="README.md">Build notes</a><a href="CREDITS.md">Art, AI & credits</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+const by=id=>document.getElementById(id);
+function choices(group,items,select){
+ const bar=by(group);
+ for(const item of items){
+  const b=document.createElement('button');b.textContent=item;
+  b.onclick=()=>{for(const x of bar.children)x.setAttribute('aria-pressed',x===b);select(item)};
+  bar.append(b);
+ }
+ bar.firstChild.click();
+}
+const outcomes={
+ Arcanist:['001010','011111','Three more clears, but seed 19 still ended on floor 21. That is where I would start a human playtest.'],
+ Warden:['111111','111111','Six clears in both versions. A perfect record here says little about how slow the Warden feels to play.'],
+ Ranger:['111111','111111','All six clears survived the changes to movement and attack speed. That still leaves the question of how rewarding it feels to fight at range.'],
+ Valkyrie:['111111','101111','The Valkyrie lost seed 71 in the new build. The overall improvement hides a result worth replaying.']
+};
+choices('heroes',Object.keys(outcomes),hero=>{
+ const [a,b,note]=outcomes[hero],wins=s=>s.split('1').length-1;
+ by('score').textContent=wins(a)+' of 6 → '+wins(b)+' of 6 clears';
+ by('runs').innerHTML=[a,b].map((row,i)=>'<tr><th>v'+(11+i)+'</th>'+[...row].map(x=>x==='1'?'<td class="win">Win</td>':'<td class="lost">Loss</td>').join('')+'</tr>').join('');
+ by('story').textContent=note;
+});
+const views={'Hero select':['mage','Choose a hero and a mode before entering the first realm.'],'Chain attack':['chain','The Arcanist sends an attack through nearby enemies.'],'Local co-op':['coop','Two players share the dungeon, with separate health and ability indicators.']};
+choices('views',Object.keys(views),item=>{
+ const [file,caption]=views[item];by('shot').src=by('full').href='screenshots/'+file+'-v12.png';
+ by('shot').alt=by('caption').textContent=caption;
+});
+</script></body></html>

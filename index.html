@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wrathkeepers — The Sundered Realms</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="world3d" aria-hidden="true"></canvas>
+  <canvas id="game" aria-label="Wrathkeepers dungeon game"></canvas>
+  <div class="vignette"></div>
+  <header id="masthead"><a class="wordmark" href="#" id="home">✧ THE SUNDERED REALMS</a><div class="top-actions"><button id="sound" title="Toggle sound">SOUND OFF</button><button id="help">HOW TO PLAY</button><button id="export-save" hidden>EXPORT SAVE</button><button id="fullscreen" title="Toggle fullscreen">⛶</button></div></header>
+  <main id="menu">
+    <div class="eyebrow"><span></span> SOLO &amp; LOCAL CO-OP</div>
+    <h1>Wrathkeepers</h1>
+    <p class="intro" id="intro">Seven realms · 21 floors · Branching paths &amp; side quests</p>
+    <div class="route-choice" role="group" aria-label="Campaign length">
+      <button id="campaign" aria-pressed="true">Campaign <small id="campaign-range">126–147 areas</small></button>
+      <button id="arcade" aria-pressed="false">Arcade <small>21 areas</small></button>
+    </div>
+    <div class="choose-label"><span>CHOOSE YOUR HERO</span><button id="difficulty" aria-haspopup="dialog">NORMAL ▾</button><button id="forge">FORGE</button></div>
+    <div id="classes" class="class-grid"></div>
+    <div class="start-row"><button class="primary" id="start">ENTER THE DUNGEON <span>➝</span></button><button id="coop" class="coop" aria-pressed="false">＋ ADD PLAYER 2</button></div>
+    <div id="partner-row" hidden><label for="partner">Player 2</label><select id="partner"><option value="ranger">Ranger</option><option value="warden">Warden</option><option value="arcanist">Arcanist</option><option value="valkyrie">Valkyrie</option></select><span>Player 1: keyboard · Player 2: controller</span></div>
+    <p id="device-status">Connect a controller and press a button to unlock two-player mode.</p>
+    <div class="menu-bottom"><button id="continue" hidden>↳ RESUME SAVED RUN</button><span id="record">YOUR LEGEND STARTS HERE</span></div>
+  </main>
+  <aside id="scene-caption"><span>REALM I / VII</span><h2>The Hollow Keep</h2><p>Something stirs beneath the old stones.</p></aside>
+  <footer id="menu-footer"><span>ARROW KEYS TO MOVE</span><span>SPACE TO ATTACK <b>◆</b> E FOR MAGIC <b>◆</b> SHIFT TO DASH</span><span>v12.0 / THE SUNDERED REALMS</span></footer>
+  <section id="hud" hidden>
+    <div id="player-hud"></div><div id="save-warning" hidden role="alert">Save unavailable · Keep game open</div>
+    <div class="realm-panel"><div id="realm-name"></div><div id="objective"></div></div>
+    <div class="run-panel"><span id="score"></span><button id="pause">Ⅱ PAUSE</button></div>
+    <div class="bottom-hud"><span><kbd>↑ ← ↓ →</kbd> MOVE <kbd>SPACE</kbd> ATTACK <kbd>E</kbd> MAGIC <kbd>SHIFT</kbd> DASH</span><span id="inventory"></span></div>
+    <div id="boss-hud" hidden><span id="boss-name"></span><div><i id="boss-health"></i></div></div>
+    <div id="toast" role="status"></div>
+    <canvas id="minimap" width="168" height="168" aria-label="Dungeon minimap"></canvas>
+  </section>
+  <div id="modal" class="modal" hidden><div class="modal-card" id="modal-content"></div></div>
+  <div id="loading"><span>WRATHKEEPERS</span><p>Preparing the 3D realm…</p></div>
+  <script src="assets/packed.js"></script>
+  <script src="renderer3d.bundle.js"></script>
+  <script src="campaign.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
